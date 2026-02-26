@@ -33,8 +33,6 @@ spec:
             deployer:
               domain: "{{ r_openshift_subdomain }}"
             guid: "{{ guid }}"
-            route:
-              hostOverride: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_name }}-{% raw %}{{ team }}{% endraw %}-{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_name }}-{% raw %}{{ team }}{% endraw %}.{{ r_openshift_subdomain }}"
             content:
               repoUrl: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_url }}"
               repoRef: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_ref }}"
@@ -58,7 +56,7 @@ spec:
                 sshPass: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_wetty_ssh_pass }}"
       destination:
         server: https://kubernetes.default.svc
-        namespace: '{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_name }}-{% raw %}{{ team }}{% endraw %}'
+        namespace: '{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_namespace }}'
       syncPolicy:
         automated:
           prune: false
