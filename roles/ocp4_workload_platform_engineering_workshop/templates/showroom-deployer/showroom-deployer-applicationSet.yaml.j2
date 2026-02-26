@@ -33,6 +33,8 @@ spec:
             deployer:
               domain: "{{ r_openshift_subdomain }}"
             guid: "{{ guid }}"
+            route:
+              hostSuffix: "{% raw %}{{ team }}{% endraw %}"
             content:
               repoUrl: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_url }}"
               repoRef: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_ref }}"
