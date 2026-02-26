@@ -33,11 +33,21 @@ spec:
             deployer:
               domain: "{{ r_openshift_subdomain }}"
             guid: "{{ guid }}"
+            route:
+              hostOverride: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_name }}-{% raw %}{{ team }}{% endraw %}-{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_name }}-{% raw %}{{ team }}{% endraw %}.{{ r_openshift_subdomain }}"
             content:
               repoUrl: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_url }}"
               repoRef: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_ref }}"
               antoraPlaybook: "default-site.yml"
               user_data: "bastion_password: {{ common_password }}\nopenshift_cluster_ingress_domain: {{ r_openshift_subdomain }}\ncommon_password: See the hero card password\nteam-id: {% raw %}{{ team }}{% endraw %}\nuser1: {% raw %}{{ user1 }}{% endraw %}\nuser2: {% raw %}{{ user2 }}{% endraw %}\nuser3: {% raw %}{{ user3 }}{% endraw %}\nopenai-url: {{ ocp4_worklod_platform_engineering_workshop_opencodequest_openai_url }}\nopenai-model: {{ ocp4_worklod_platform_engineering_workshop_opencodequest_openai_model }}\nopenai-key: {{ ocp4_worklod_platform_engineering_workshop_opencodequest_openai_key }}\nenvironment_variables:\n  TEAM_ID: {% raw %}{{ team }}{% endraw %}\n  DOMAIN: {{ r_openshift_subdomain }}\n"
+            ocpconsole:
+              setup: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_ocpconsole_setup }}"
+            terminal:
+              setup: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_terminal_setup }}"
+            setup_automation:
+              setup: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_setup_automation_setup }}"
+            runtime_automation:
+              setup: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_runtime_automation_setup }}"
             wetty:
               ssh:
                 autoSshToBastion: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_wetty_auto_ssh }}"
@@ -48,7 +58,7 @@ spec:
                 sshPass: "{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_wetty_ssh_pass }}"
       destination:
         server: https://kubernetes.default.svc
-        namespace: '{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_namespace }}'
+        namespace: '{{ ocp4_workload_platform_engineering_workshop_showroom_deployer_application_name }}-{% raw %}{{ team }}{% endraw %}'
       syncPolicy:
         automated:
           prune: false
