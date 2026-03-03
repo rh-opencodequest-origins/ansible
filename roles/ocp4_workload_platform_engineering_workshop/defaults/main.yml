@@ -285,9 +285,9 @@ ocp4_workload_platform_engineering_workshop_quay_gitops_repo_tag: opencodequest
 ocp4_workload_platform_engineering_workshop_quay_gitops_repo_path: quay
 
 # If quay is deployed in another cluster
-ocp4_workload_platform_engineering_workshop_central_quay_host: quay.apps.cluster-8sprz.8sprz.sandbox2184.opentlc.com
-ocp4_workload_platform_engineering_workshop_central_quay_admin_user: quayadmin
-ocp4_workload_platform_engineering_workshop_central_quay_admin_user_password: flqFFWKm
+ocp4_workload_platform_engineering_workshop_central_quay_host: 
+ocp4_workload_platform_engineering_workshop_central_quay_admin_user: 
+ocp4_workload_platform_engineering_workshop_central_quay_admin_user_password: 
 
 ocp4_workload_platform_engineering_workshop_quay_registry_host: "{{ ocp4_workload_platform_engineering_workshop_central_quay_host | default('quay.' + r_openshift_subdomain) }}"
 ocp4_workload_platform_engineering_workshop_quay_registry_project: "{{ cluster | default('quayadmin') }}"

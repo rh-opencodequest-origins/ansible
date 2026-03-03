@@ -10,3 +10,5 @@ playbooks/user-data.yaml
 playbooks/user-info.yaml
 
 **/__pycache__
+
+.env
