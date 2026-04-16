@@ -20,7 +20,16 @@
 
 - name: Set openshift domain
   ansible.builtin.set_fact:
-    r_openshift_subdomain: "{{ r_openshift_ingress_controller.resources[0].status.domain }}"
+    r_openshift_subdomain: >-
+      {{
+        r_openshift_ingress_controller.resources[0].status.domain
+        if (
+          r_openshift_ingress_controller.resources | length > 0 and
+          r_openshift_ingress_controller.resources[0].status is defined and
+          r_openshift_ingress_controller.resources[0].status.domain is defined
+        )
+        else r_console_route.resources[0].spec.host.split('.', 1)[1]
+      }}
 
 - name: Get API server URL
   kubernetes.core.k8s_info:

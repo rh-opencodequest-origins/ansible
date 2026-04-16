@@ -73,3 +73,29 @@
 - name: Print rhdh_app_result from the previous task
   ansible.builtin.debug:
     var: rhdh_app_result
+
+- name: Wait for RHDH deployment to be created
+  kubernetes.core.k8s_info:
+    api_version: apps/v1
+    kind: Deployment
+    name: "{{ ocp4_workload_platform_engineering_workshop_rhdh_name }}-developer-hub"
+    namespace: "{{ ocp4_workload_platform_engineering_workshop_rhdh_namespace }}"
+  register: r_rhdh_deployment
+  retries: 60
+  delay: 10
+  until:
+    - r_rhdh_deployment.resources is defined
+    - r_rhdh_deployment.resources | length > 0
+
+- name: Patch RHDH deployment strategy to Recreate
+  kubernetes.core.k8s:
+    state: present
+    api_version: apps/v1
+    kind: Deployment
+    name: "{{ ocp4_workload_platform_engineering_workshop_rhdh_name }}-developer-hub"
+    namespace: "{{ ocp4_workload_platform_engineering_workshop_rhdh_namespace }}"
+    definition:
+      spec:
+        strategy:
+          type: Recreate
+          rollingUpdate: null

@@ -36,6 +36,8 @@ endif
 ifdef STACKROX_ENDPOINT
   ENV_VARS += -e ocp4_workload_platform_engineering_workshop_stackrox_endpoint=$(STACKROX_ENDPOINT)
 endif
+# OpenCodeQuest AI (set OPENCODEQUEST_OPENAI_* in .env; loaded via include .env above)
+# Maps to ansible: ocp4_worklod_platform_engineering_workshop_opencodequest_openai_url|model|key
 ifdef OPENCODEQUEST_OPENAI_URL
   ENV_VARS += -e ocp4_worklod_platform_engineering_workshop_opencodequest_openai_url=$(OPENCODEQUEST_OPENAI_URL)
 endif
@@ -64,7 +66,7 @@ ifdef SHOWROOM_DEPLOYER_WETTY_SSH_PASS
   ENV_VARS += -e ocp4_workload_platform_engineering_workshop_showroom_deployer_wetty_ssh_pass=$(SHOWROOM_DEPLOYER_WETTY_SSH_PASS)
 endif
 
-.PHONY: help cluster atlantis central gotham madripoor wakanda infra metropolis
+.PHONY: help cluster atlantis central gotham madripoor wakanda infra metropolis clean_quay_all
 
 help:
 
@@ -122,6 +124,18 @@ clean_quay_wakanda: clean_quay
 
 clean_quay_metropolis: CLUSTER=metropolis
 clean_quay_metropolis: clean_quay
+
+# Delete workshop Quay repos for every cluster (same repos as clean_quay per cluster)
+clean_quay_all:
+ifndef QUAY_API_BEARER_TOKEN
+	$(error QUAY_API_BEARER_TOKEN is not set. Copy .env-example to .env and fill in the values.)
+endif
+ifndef QUAY_API_HOST
+	$(error QUAY_API_HOST is not set. Copy .env-example to .env and fill in the values.)
+endif
+	@for cluster in atlantis central gotham madripoor metropolis wakanda; do \
+	  $(MAKE) --no-print-directory clean_quay CLUSTER=$$cluster; \
+	done
 
 clean_quay:
 ifndef QUAY_API_BEARER_TOKEN

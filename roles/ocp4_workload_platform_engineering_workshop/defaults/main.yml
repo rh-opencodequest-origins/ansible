@@ -434,7 +434,7 @@ ocp4_workload_platform_engineering_workshop_showroom_deployer_gitops_repo_tag: m
 ocp4_workload_platform_engineering_workshop_showroom_deployer_gitops_repo_path: charts/zerotouch
 
 ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_url: https://github.com/rh-opencodequest-origins/showroom.git
-ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_ref: fix/content-quality-fixes
+ocp4_workload_platform_engineering_workshop_showroom_deployer_content_repo_ref: gestrem-fix-nantes
 
 # Zerotouch features (ocpconsole disabled: chart SA namespace bug)
 ocp4_workload_platform_engineering_workshop_showroom_deployer_ocpconsole_setup: "false"
@@ -471,4 +471,4 @@ ocp4_workload_platform_engineering_workshop_rbac_view_namespaces: [ "gitlab" , "
 # ------------------------------------------------
 ocp4_worklod_platform_engineering_workshop_opencodequest_openai_url: https://granite-3-3-8b-instruct-maas-apicast-production.apps.prod.rhoai.rh-aiservices-bu.com:443/v1
 ocp4_worklod_platform_engineering_workshop_opencodequest_openai_model: granite-3-3-8b-instruct
-ocp4_worklod_platform_engineering_workshop_opencodequest_openai_key: xxx
+ocp4_worklod_platform_engineering_workshop_opencodequest_openai_key: a6fcd1750f70dcae5c6c53847b31d5c2
